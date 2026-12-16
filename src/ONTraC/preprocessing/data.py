@@ -89,7 +89,7 @@ def save_cell_type_code(save_dir: Union[str, Path], cell_types: pd.Series) -> No
     None."""
 
     # check if the cell type is categorical
-    if not pd.api.types.is_categorical_dtype(cell_types):  # type: ignore
+    if not isinstance(cell_types.dtype, CategoricalDtype):
         cat_dtype = CategoricalDtype(categories=cell_types.values.tolist(), ordered=True)
         cell_types = cell_types.astype(cat_dtype)
 
