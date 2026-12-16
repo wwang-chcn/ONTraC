@@ -2,3 +2,4 @@ exclude .gitignore
 prune docs
 prune examples
 prune tutorials
+prune .github

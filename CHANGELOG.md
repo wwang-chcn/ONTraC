@@ -10,6 +10,7 @@ Changed:
 
 - Dependency ranges instead of exact pins: `torch>=2.9.1,<2.16`, `torch-geometric>=2.6.0,<2.9`, `pandas>=2.2.1,<3`, `scipy>=1.14.0,<1.17`, `pyyaml>=6.0.1,<7`, `umap-learn>=0.5.11,<0.6`, `matplotlib>=3.8,<3.11`
 - Numerical results may differ slightly between `torch` versions. Seeded runs stay bitwise reproducible within a `torch` version, but not across versions.
+- The version is now calculated from git tags by setuptools-scm, and new tags use a `v` prefix (`v2.2.0`). See `docs/versioning_and_tagging.md`
 
 Fixed:
 

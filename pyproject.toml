@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools >= 61.0", "wheel"]
+requires = ["setuptools>=77", "setuptools-scm>=8", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -15,11 +15,11 @@ description = "A niche-centered, machine learning method for constructing spatia
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 keywords = ["graph neural network", "pytorch", "pytorch geometric", "trajectory inference", "spatial omics"]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -83,8 +83,11 @@ Homepage = "https://github.com/gyuanlab/ONTraC"
 "Repository" = "https://github.com/gyuanlab/ONTraC"
 "Issue Tracker" = "https://github.com/gyuanlab/ONTraC/issues"
 
-[tool.setuptools.dynamic]
-version = {attr = "ONTraC.__version__"}
+[tool.setuptools_scm]
+# Untagged commits get <next version>.devN+g<hash>: a new branch such as v2.2 starts at 2.2.0.devN,
+# and commits after tag v2.2.0 on it become 2.2.1.devN. Tags may carry a "v" prefix.
+version_scheme = "release-branch-semver"
+version_file = "src/ONTraC/_version.py"
 
 [tool.setuptools.packages.find]
 where = ["src"]

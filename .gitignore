@@ -48,3 +48,5 @@ pre*.pt
 
 # VS Code
 .vscode/
+# setuptools-scm generated version file
+src/ONTraC/_version.py
